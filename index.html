@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VitaCare — Clínica de Saúde</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'DM Sans', sans-serif; color: #1a2533; background: #f7f9fb; }
+  a { text-decoration: none; color: inherit; }
+
+  /* NAV */
+  nav { background: #fff; padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #e2e8ef; position: sticky; top: 0; z-index: 100; }
+  .logo { font-family: 'Playfair Display', serif; font-size: 1.5rem; color: #0f6e56; font-weight: 600; }
+  .logo span { color: #1a2533; }
+  .nav-links { display: flex; gap: 2rem; font-size: 0.9rem; font-weight: 500; color: #4a5568; }
+  .nav-links a:hover { color: #0f6e56; }
+
+  /* HERO */
+  .hero { background: linear-gradient(135deg, #0f6e56 0%, #1d9e75 100%); color: #fff; padding: 5rem 2rem; text-align: center; }
+  .hero h1 { font-family: 'Playfair Display', serif; font-size: 2.8rem; font-weight: 600; margin-bottom: 1rem; line-height: 1.2; }
+  .hero p { font-size: 1.1rem; font-weight: 300; max-width: 560px; margin: 0 auto 2rem; opacity: 0.9; line-height: 1.7; }
+  .btn { display: inline-block; background: #fff; color: #0f6e56; padding: 0.8rem 2rem; border-radius: 50px; font-weight: 500; font-size: 0.95rem; transition: 0.2s; }
+  .btn:hover { background: #e1f5ee; }
+
+  /* SECTION */
+  section { padding: 4rem 2rem; max-width: 1100px; margin: 0 auto; }
+  h2 { font-family: 'Playfair Display', serif; font-size: 2rem; color: #0f6e56; margin-bottom: 0.5rem; }
+  .section-sub { color: #718096; font-size: 0.95rem; margin-bottom: 2.5rem; }
+  .divider { width: 60px; height: 3px; background: #1d9e75; border-radius: 2px; margin: 0.5rem 0 1.5rem; }
+
+  /* SERVIÇOS */
+  .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem; }
+  .service-card { background: #fff; border-radius: 12px; padding: 1.5rem; border: 1px solid #e2e8ef; transition: 0.2s; }
+  .service-card:hover { border-color: #1d9e75; transform: translateY(-3px); box-shadow: 0 8px 24px rgba(15,110,86,0.1); }
+  .service-icon { width: 48px; height: 48px; border-radius: 12px; background: #e1f5ee; display: flex; align-items: center; justify-content: center; margin-bottom: 1rem; }
+  .service-icon svg { width: 24px; height: 24px; stroke: #0f6e56; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .service-card h3 { font-size: 1rem; font-weight: 500; margin-bottom: 0.5rem; color: #1a2533; }
+  .service-card p { font-size: 0.875rem; color: #718096; line-height: 1.6; }
+
+  /* IMAGENS */
+  .images-section { background: #fff; padding: 4rem 0; }
+  .images-inner { max-width: 1100px; margin: 0 auto; padding: 0 2rem; }
+  .images-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 2rem; }
+  .img-card { border-radius: 16px; overflow: hidden; position: relative; height: 260px; }
+  .img-placeholder { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.75rem; }
+  .img-card:nth-child(1) .img-placeholder { background: linear-gradient(135deg, #e1f5ee, #9fe1cb); }
+  .img-card:nth-child(2) .img-placeholder { background: linear-gradient(135deg, #e6f1fb, #b5d4f4); }
+  .img-placeholder svg { width: 64px; height: 64px; opacity: 0.6; }
+  .img-placeholder span { font-size: 0.9rem; font-weight: 500; color: #2d6a4f; }
+
+  /* EQUIPE */
+  .team-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; }
+  .team-card { background: #fff; border-radius: 16px; padding: 1.5rem; text-align: center; border: 1px solid #e2e8ef; transition: 0.2s; }
+  .team-card:hover { border-color: #1d9e75; }
+  .avatar { width: 80px; height: 80px; border-radius: 50%; margin: 0 auto 1rem; display: flex; align-items: center; justify-content: center; font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 600; color: #fff; }
+  .av1 { background: linear-gradient(135deg, #0f6e56, #1d9e75); }
+  .av2 { background: linear-gradient(135deg, #185fa5, #378add); }
+  .av3 { background: linear-gradient(135deg, #993556, #d4537e); }
+  .av4 { background: linear-gradient(135deg, #854f0b, #ef9f27); }
+  .team-card h3 { font-size: 1rem; font-weight: 500; margin-bottom: 0.25rem; }
+  .team-card .cargo { font-size: 0.8rem; color: #0f6e56; font-weight: 500; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 0.5rem; }
+  .team-card p { font-size: 0.8rem; color: #718096; line-height: 1.5; }
+
+  /* FORMULÁRIO */
+  .form-section { background: #0f6e56; padding: 4rem 2rem; }
+  .form-inner { max-width: 680px; margin: 0 auto; }
+  .form-inner h2 { color: #fff; }
+  .form-inner .divider { background: #5dcaa5; }
+  .form-inner .section-sub { color: rgba(255,255,255,0.7); }
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+  .form-group.full { grid-column: 1 / -1; }
+  label { font-size: 0.85rem; font-weight: 500; color: rgba(255,255,255,0.85); }
+  input, select { background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.25); border-radius: 8px; padding: 0.7rem 1rem; color: #fff; font-size: 0.9rem; font-family: 'DM Sans', sans-serif; outline: none; transition: 0.2s; }
+  input::placeholder { color: rgba(255,255,255,0.45); }
+  input:focus, select:focus { border-color: rgba(255,255,255,0.6); background: rgba(255,255,255,0.18); }
+  select { cursor: pointer; }
+  select option { color: #1a2533; background: #fff; }
+  .btn-submit { grid-column: 1 / -1; background: #fff; color: #0f6e56; border: none; padding: 0.9rem; border-radius: 8px; font-size: 0.95rem; font-weight: 500; font-family: 'DM Sans', sans-serif; cursor: pointer; transition: 0.2s; }
+  .btn-submit:hover { background: #e1f5ee; }
+
+  /* FOOTER */
+  footer { background: #1a2533; color: rgba(255,255,255,0.6); text-align: center; padding: 1.5rem; font-size: 0.85rem; }
+  footer span { color: #1d9e75; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">Vita<span>Care</span></div>
+  <div class="nav-links">
+    <a href="#servicos">Serviços</a>
+    <a href="#equipe">Equipe</a>
+    <a href="#contato">Contato</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <h1>Cuidando de você com<br>dedicação e tecnologia</h1>
+  <p>Oferecemos atendimento de excelência com profissionais especializados e estrutura moderna para sua saúde.</p>
+  <a href="#contato" class="btn">Agendar consulta</a>
+</div>
+
+<!-- SERVIÇOS -->
+<section id="servicos">
+  <h2>Nossos Serviços</h2>
+  <div class="divider"></div>
+  <p class="section-sub">Atendimento completo para toda a família, com foco em prevenção e bem-estar.</p>
+
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon">
+        <svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+      </div>
+      <h3>Atendimento Médico</h3>
+      <p>Consultas com clínicos gerais e especialistas, com histórico digital integrado e acompanhamento contínuo.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+      </div>
+      <h3>Exames Laboratoriais</h3>
+      <p>Análises clínicas completas com resultados rápidos e acesso online pelo portal do paciente.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+      </div>
+      <h3>Exames de Imagem</h3>
+      <p>Ultrassonografias, radiografias e eletrocardiogramas com equipamentos de última geração.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+      </div>
+      <h3>Aconselhamento Nutricional</h3>
+      <p>Planos alimentares personalizados com nutricionistas especializados em saúde preventiva.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">
+        <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+      </div>
+      <h3>Cuidados Preventivos</h3>
+      <p>Programas de prevenção, check-ups periódicos e acompanhamento de saúde a longo prazo.</p>
+    </div>
+  </div>
+</section>
+
+<!-- IMAGENS -->
+<div class="images-section">
+  <div class="images-inner">
+    <h2>Nossa Estrutura</h2>
+    <div class="divider"></div>
+    <p class="section-sub">Ambiente moderno e humanizado para o seu cuidado.</p>
+    <div class="images-grid">
+      <div class="img-card">
+        <div class="img-placeholder">
+          <svg viewBox="0 0 64 64" fill="none" stroke="#0f6e56" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="8" y="16" width="48" height="36" rx="4"/>
+            <path d="M24 16V12a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4"/>
+            <path d="M32 28v8M28 32h8"/>
+          </svg>
+          <span>Salas de Consulta</span>
+        </div>
+      </div>
+      <div class="img-card">
+        <div class="img-placeholder">
+          <svg viewBox="0 0 64 64" fill="none" stroke="#185fa5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="10" y="20" width="44" height="28" rx="4"/>
+            <path d="M20 20V16a2 2 0 0 1 2-2h20a2 2 0 0 1 2 2v4"/>
+            <circle cx="32" cy="34" r="6"/>
+            <path d="M32 30v4l3 2"/>
+          </svg>
+          <span>Laboratório de Exames</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- EQUIPE -->
+<section id="equipe">
+  <h2>Nossa Equipe</h2>
+  <div class="divider"></div>
+  <p class="section-sub">Profissionais qualificados e comprometidos com a sua saúde.</p>
+  <div class="team-grid">
+    <div class="team-card">
+      <div class="avatar av1">AS</div>
+      <h3>Dra. Ana Silva</h3>
+      <div class="cargo">Clínica Geral</div>
+      <p>CRM 12345 — Especialista em medicina preventiva e saúde da família há 12 anos.</p>
+    </div>
+    <div class="team-card">
+      <div class="avatar av2">CM</div>
+      <h3>Dr. Carlos Mendes</h3>
+      <div class="cargo">Cardiologista</div>
+      <p>CRM 67890 — Mestre em cardiologia pela USP com foco em doenças cardiovasculares.</p>
+    </div>
+    <div class="team-card">
+      <div class="avatar av3">LP</div>
+      <h3>Dra. Luana Pereira</h3>
+      <div class="cargo">Nutricionista</div>
+      <p>CRN 54321 — Pós-graduada em nutrição clínica e esportiva pela UFMG.</p>
+    </div>
+    <div class="team-card">
+      <div class="avatar av4">RT</div>
+      <h3>Dr. Roberto Torres</h3>
+      <div class="cargo">Radiologista</div>
+      <p>CRM 11223 — Especialista em diagnóstico por imagem com 8 anos de experiência.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FORMULÁRIO -->
+<div class="form-section" id="contato">
+  <div class="form-inner">
+    <h2>Entre em Contato</h2>
+    <div class="divider"></div>
+    <p class="section-sub">Preencha seus dados e entraremos em contato para agendar sua consulta.</p>
+    <div class="form-grid">
+      <div class="form-group">
+        <label for="nome">Nome completo</label>
+        <input type="text" id="nome" placeholder="Seu nome">
+      </div>
+      <div class="form-group">
+        <label for="email">E-mail</label>
+        <input type="email" id="email" placeholder="seu@email.com">
+      </div>
+      <div class="form-group">
+        <label for="cidade">Cidade</label>
+        <input type="text" id="cidade" placeholder="Sua cidade">
+      </div>
+      <div class="form-group">
+        <label for="estado">Estado</label>
+        <select id="estado">
+          <option value="">Selecione</option>
+          <option>AC</option><option>AL</option><option>AP</option><option>AM</option>
+          <option>BA</option><option>CE</option><option>DF</option><option>ES</option>
+          <option>GO</option><option>MA</option><option>MT</option><option>MS</option>
+          <option>MG</option><option>PA</option><option>PB</option><option>PR</option>
+          <option>PE</option><option>PI</option><option>RJ</option><option>RN</option>
+          <option>RS</option><option>RO</option><option>RR</option><option>SC</option>
+          <option>SP</option><option>SE</option><option>TO</option>
+        </select>
+      </div>
+      <button class="btn-submit">Enviar mensagem</button>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p>&copy; 2025 <span>VitaCare</span> — Todos os direitos reservados</p>
+</footer>
+
+</body>
+</html>
